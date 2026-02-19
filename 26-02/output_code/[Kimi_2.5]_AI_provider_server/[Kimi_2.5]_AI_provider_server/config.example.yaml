@@ -1,0 +1,109 @@
+# AI Provider Server Configuration
+# Save as config.yaml in the project root
+
+# Server configuration
+server:
+  host: "0.0.0.0"
+  port: 8080
+  debug: false
+  workers: 1
+  reload: false
+
+# Provider configurations
+providers:
+  # OpenCode Zen (free models)
+  - id: "opencode"
+    name: "OpenCode Zen"
+    enabled: true
+    base_url: "https://opencode.ai/zen/v1"
+    api_base: "/v1"
+    timeout: 120
+    auth:
+      type: "api_key"
+      api_key: "public"
+      api_key_header: "Authorization"
+      api_key_prefix: "Bearer"
+    models_refresh_interval: 3600
+    retry_attempts: 3
+    retry_delay: 1.0
+    rate_limit_rpm: 60
+    priority: 1
+    fallback_providers: []
+    custom_headers: {}
+
+  # GitHub Copilot (example - requires actual auth)
+  - id: "github-copilot"
+    name: "GitHub Copilot"
+    enabled: false
+    base_url: "https://api.github.com/copilot"
+    api_base: "/v1"
+    timeout: 120
+    auth:
+      type: "api_key"
+      api_key: ""  # Set via environment variable
+    priority: 2
+    fallback_providers: ["opencode"]
+
+  # OpenAI (example - requires actual API key)
+  - id: "openai"
+    name: "OpenAI"
+    enabled: false
+    base_url: "https://api.openai.com"
+    api_base: "/v1"
+    timeout: 120
+    auth:
+      type: "api_key"
+      api_key: ""  # Set via environment variable: AI_PROVIDER_openai_AUTH_API_KEY
+    priority: 3
+    fallback_providers: ["github-copilot", "opencode"]
+
+# Model filtering
+model_filter:
+  exclude_deprecated: true
+  exclude_untested: false
+  min_context_length: null
+  max_context_length: null
+  supported_modalities: ["text", "vision"]
+  min_capabilities: {}
+
+# Cache configuration
+cache:
+  type: "memory"  # memory, redis, disk
+  ttl: 3600
+  max_size: 1000
+  redis_url: null
+  disk_path: null
+
+# Vector Database configuration
+vector_db:
+  enabled: false
+  type: "chroma"  # chroma, pinecone, qdrant, weaviate
+  url: null
+  api_key: null
+  collection: "ai_provider"
+  embedding_model: "text-embedding-3-small"
+  dimension: 1536
+
+# MCP (Model Context Protocol) configuration
+mcp:
+  enabled: true
+  server_name: "ai-provider-mcp"
+  server_version: "1.0.0"
+  http_path: "/mcp"
+  tools_enabled: true
+  resources_enabled: true
+
+# Agent skills configuration
+agent:
+  enabled: true
+  max_iterations: 50
+  default_temperature: 0.7
+  skills: []
+
+# Logging configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: null
+  max_bytes: 10485760  # 10MB
+  backup_count: 5

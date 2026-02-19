@@ -1,0 +1,45 @@
+default_provider_order: ["opencode-zen"]
+
+providers:
+  - id: opencode-zen
+    type: openai_compatible
+    base_url: "https://opencode.ai/zen/v1"
+    enabled: true
+    auth:
+      type: bearer_token
+      secret_key_ref: opencode_zen_api_key
+    model_discovery:
+      type: models_dev
+      provider_key: opencode
+      allow_free_only: true
+
+  - id: example-api-key
+    type: openai_compatible
+    base_url: "${ENV:EXAMPLE_API_KEY_BASE_URL}"
+    enabled: false
+    auth:
+      type: api_key
+      secret_key_ref: example_api_key
+    model_discovery:
+      type: static
+      static_models:
+        example-model-1:
+          name: "Example Model 1"
+          status: active
+
+  - id: example-device-code
+    type: openai_compatible
+    base_url: "${ENV:EXAMPLE_DEVICE_CODE_BASE_URL}"
+    enabled: false
+    auth:
+      type: device_code
+      device_authorization_endpoint: "${ENV:EXAMPLE_DEVICE_AUTH_ENDPOINT}"
+      token_endpoint: "${ENV:EXAMPLE_DEVICE_TOKEN_ENDPOINT}"
+      client_id: "${ENV:EXAMPLE_DEVICE_CLIENT_ID}"
+      scopes: ["openid"]
+    model_discovery:
+      type: static
+      static_models:
+        example-device-model:
+          name: "Example Device Code Model"
+          status: active

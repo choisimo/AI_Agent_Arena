@@ -1,0 +1,40 @@
+{
+  "targets": [
+    {
+      "id": "noaicode-backend-admin",
+      "base_url": "http://noaicode-backend:7016",
+      "enabled": true,
+      "timeout_seconds": 20,
+      "auth_type": "api_key",
+      "api_key_env": "NOAICODE_API_KEY",
+      "auth_header": "Authorization",
+      "auth_scheme": "Bearer",
+      "default_headers": {
+        "Content-Type": "application/json"
+      }
+    },
+    {
+      "id": "zen-proxy-admin",
+      "base_url": "http://opencode-zen-proxy:8080",
+      "enabled": true,
+      "timeout_seconds": 20,
+      "auth_type": "none",
+      "default_headers": {
+        "Content-Type": "application/json"
+      }
+    },
+    {
+      "id": "external-observability",
+      "base_url": "https://example-observability.internal",
+      "enabled": false,
+      "timeout_seconds": 10,
+      "auth_type": "api_key",
+      "api_key_env": "EXTERNAL_API_KEY",
+      "auth_header": "Authorization",
+      "auth_scheme": "Bearer",
+      "default_headers": {
+        "Content-Type": "application/json"
+      }
+    }
+  ]
+}

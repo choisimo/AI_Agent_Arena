@@ -1,0 +1,157 @@
+{
+  "version": "1",
+  "metadata": {
+    "description": "Example registry composed from noaicode-backend + opencode-zen-proxy + direct opencode",
+    "updatedBy": "manual"
+  },
+  "providers": [
+    {
+      "id": "noaicode",
+      "enabled": true,
+      "kind": "openai-compatible",
+      "display_name": "NoAICode Backend",
+      "base_url": "http://noaicode-backend:7016/v1",
+      "chat_path": "/chat/completions",
+      "models_path": "/models",
+      "auth": {
+        "type": "api_key",
+        "api_key_env": "NOAICODE_API_KEY",
+        "header_name": "Authorization",
+        "scheme": "Bearer"
+      },
+      "models_source": {
+        "type": "provider_endpoint"
+      },
+      "topology": {
+        "zone": "local",
+        "priority": 10,
+        "weight": 2,
+        "max_concurrency": 50,
+        "tags": [
+          "sdk-wrapper",
+          "fallback"
+        ],
+        "dependencies": []
+      },
+      "extra_headers": {}
+    },
+    {
+      "id": "opencode-zen-proxy",
+      "enabled": true,
+      "kind": "openai-compatible",
+      "display_name": "OpenCode Zen Proxy",
+      "base_url": "http://opencode-zen-proxy:8080/v1",
+      "chat_path": "/chat/completions",
+      "models_path": "/models",
+      "auth": {
+        "type": "api_key",
+        "api_key_env": "ZEN_PROXY_API_KEY",
+        "header_name": "Authorization",
+        "scheme": "Bearer"
+      },
+      "models_source": {
+        "type": "provider_endpoint"
+      },
+      "topology": {
+        "zone": "local",
+        "priority": 20,
+        "weight": 1,
+        "max_concurrency": 30,
+        "tags": [
+          "free-models"
+        ],
+        "dependencies": []
+      },
+      "extra_headers": {}
+    },
+    {
+      "id": "opencode-direct",
+      "enabled": false,
+      "kind": "openai-compatible",
+      "display_name": "OpenCode Zen Direct",
+      "base_url": "https://opencode.ai/zen/v1",
+      "chat_path": "/chat/completions",
+      "models_path": "/models",
+      "auth": {
+        "type": "api_key",
+        "api_key_env": "OPENCODE_ZEN_API_KEY",
+        "header_name": "Authorization",
+        "scheme": "Bearer"
+      },
+      "models_source": {
+        "type": "http_json",
+        "url": "https://models.dev/api.json",
+        "provider_key": "opencode"
+      },
+      "topology": {
+        "zone": "external",
+        "priority": 100,
+        "weight": 1,
+        "max_concurrency": 10,
+        "tags": [
+          "external"
+        ],
+        "dependencies": []
+      },
+      "extra_headers": {}
+    },
+    {
+      "id": "copilot-device-auth",
+      "enabled": false,
+      "kind": "openai-compatible",
+      "display_name": "GitHub Copilot (Device Code)",
+      "base_url": "https://example-copilot-gateway/v1",
+      "chat_path": "/chat/completions",
+      "models_path": "/models",
+      "auth": {
+        "type": "device_code",
+        "device_code_env": "COPILOT_DEVICE_CODE",
+        "device_code_header": "X-Device-Code"
+      },
+      "models_source": {
+        "type": "provider_endpoint"
+      },
+      "topology": {
+        "zone": "external",
+        "priority": 120,
+        "weight": 1,
+        "max_concurrency": 5,
+        "tags": [
+          "device-code"
+        ],
+        "dependencies": []
+      },
+      "extra_headers": {}
+    },
+    {
+      "id": "web-auth-provider",
+      "enabled": false,
+      "kind": "openai-compatible",
+      "display_name": "Web Auth Provider",
+      "base_url": "https://example-web-auth-provider/v1",
+      "chat_path": "/chat/completions",
+      "models_path": "/models",
+      "auth": {
+        "type": "web_auth",
+        "access_token_env": "WEB_AUTH_ACCESS_TOKEN",
+        "header_name": "Authorization",
+        "scheme": "Bearer",
+        "cookie_name": "session_token"
+      },
+      "models_source": {
+        "type": "provider_endpoint"
+      },
+      "topology": {
+        "zone": "external",
+        "priority": 130,
+        "weight": 1,
+        "max_concurrency": 5,
+        "tags": [
+          "web-auth"
+        ],
+        "dependencies": []
+      },
+      "extra_headers": {}
+    }
+  ]
+}

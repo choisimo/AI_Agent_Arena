@@ -1,0 +1,62 @@
+[project]
+name = "ai-provider-server"
+version = "1.0.0"
+description = "Modular, extensible AI provider server with OpenAI-compatible API"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "python-dotenv>=1.0.0",
+    "redis>=5.0.0",
+    "aiofiles>=24.1.0",
+    "structlog>=24.4.0",
+    "tenacity>=9.0.0",
+    "anyio>=4.6.0",
+]
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.0.0",
+]
+vectordb = [
+    "qdrant-client>=1.12.0",
+    "chromadb>=0.5.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-httpx>=0.30.0",
+    "ruff>=0.7.0",
+    "mypy>=1.11.0",
+    "coverage>=7.6.0",
+]
+
+[project.scripts]
+ai-provider-server = "ai_provider_server.main:run_server"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ai_provider_server"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
